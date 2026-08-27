@@ -28,8 +28,5 @@ interface NoteDao {
     suspend fun delete(note: Note)
 
     @Query("UPDATE note SET title = :title, content = :content, updatedAt = :updatedAt WHERE id = :noteId")
-        suspend fun updateContent(noteId: Long, title: String?, content: String?, updatedAt: Long)
-
-    @Query("DELETE FROM note WHERE isDailyNote = 1")
-    suspend fun clearDailyNote()
+    suspend fun updateContent(noteId: Long, title: String?, content: String?, updatedAt: Long)
 }

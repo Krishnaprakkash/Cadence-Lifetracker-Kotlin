@@ -7,19 +7,16 @@ import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "note_checklist_item",
-    foreignKeys = [
-        ForeignKey(
-            entity = Note::class,
-            parentColumns = ["id"],
-            childColumns = ["noteId"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ],
+    foreignKeys = [ForeignKey(
+        entity = Note::class,
+        parentColumns = ["id"],
+        childColumns = ["noteId"],
+        onDelete = ForeignKey.CASCADE
+    )],
     indices = [Index("noteId")]
 )
 data class NoteChecklistItem(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val noteId: Long,
     val text: String,
     val isChecked: Boolean = false,

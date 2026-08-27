@@ -7,12 +7,11 @@ enum class NoteType { FREEFORM, CHECKLIST }
 
 @Entity(tableName = "note")
 data class Note(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
-    val title: String? = null,
-    val type: NoteType,
-    val content: String? = null,
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val title: String?,
+    val type: NoteType?, // null only for the daily note (block-based)
+    val content: String?, // used only when type == FREEFORM
     val isDailyNote: Boolean = false,
-    val createdAt: Long = System.currentTimeMillis(),
-    val updatedAt: Long = System.currentTimeMillis()
+    val createdAt: Long,
+    val updatedAt: Long
 )

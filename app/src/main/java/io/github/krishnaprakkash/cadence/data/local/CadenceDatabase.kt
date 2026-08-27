@@ -12,6 +12,7 @@ import io.github.krishnaprakkash.cadence.data.local.entity.*
         HabitLogEntry::class,
         Note::class,
         NoteChecklistItem::class,
+        NoteBlock::class,
         Task::class,
         Event::class,
         Reminder::class,
@@ -25,7 +26,8 @@ abstract class CadenceDatabase : RoomDatabase() {
     abstract fun habitDao(): HabitDao
     abstract fun habitLogEntryDao(): HabitLogEntryDao
     abstract fun noteDao(): NoteDao
-    abstract fun noteChecklistItemDao(): NoteChecklistItemDao
+    abstract fun noteChecklistItemDao(): NoteBlockDao
+    abstract fun noteBlockDao(): NoteBlockDao
     abstract fun taskDao(): TaskDao
     abstract fun eventDao(): EventDao
     abstract fun reminderDao(): ReminderDao
